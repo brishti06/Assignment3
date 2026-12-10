@@ -4,10 +4,25 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+app.use(express.urlencoded({ extended: false }));
+
+let workoutRouter = require('../routes/workout');
+
 var indexRouter = require('../routes/index');
 var usersRouter = require('../routes/users');
 
 var app = express();
+
+const mongoose = require('mongoose');
+let DB = require('./db');
+mongoose.connect(DB.URI);
+let mongoDB = mongoose.connection;
+mongoDB.on('error', console.error.bind(console, 'Connection Error:'));
+mongoDB.once('open', () => {
+  console.log('Connected to MongoDB...');
+});
+
+
 
 // view engine setup
 app.set('views', path.join(__dirname, '../views'));
@@ -22,6 +37,7 @@ app.use(express.static(path.join(__dirname, '../node_modules')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/workouts', workoutRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
