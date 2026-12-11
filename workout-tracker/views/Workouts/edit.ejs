@@ -1,0 +1,43 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<main class="container">
+  <h1>Edit Workout</h1>
+  <form action="/workouts/edit/<%= workout._id %>" method="POST">
+    <div class="form-group">
+      <label for="name">Workout Name:</label>
+      <input type="text" class="form-control" id="name" name="name" value="<%= workout.name %>" required>
+    </div>
+    <div class="form-group">
+      <label for="duration">Duration (minutes):</label>
+      <input type="number" class="form-control" id="duration" name="duration" value="<%= workout.duration %>" required>
+    </div>
+    <div class="form-group">
+        <label for="weights">Weights (kg):</label>
+        <input type="number" class="form-control" id="weights" name="weights" value="<%= workout.weights %>" required>
+    </div>
+    <div class="form-group">
+      <label for="reps">Reps:</label>
+      <input type="number" class="form-control" id="reps" name="reps" value="<%= workout.reps %>" required>
+    </div>
+    <div class="form-group">
+      <label for="sets">Sets:</label>
+      <input type="number" class="form-control" id="sets" name="sets" value="<%= workout.sets %>" required>
+    </div>
+    <div class="form-group">
+      <label for="notes">Notes:</label>
+      <textarea class="form-control" id="notes" name="notes"><%= workout.notes %></textarea>
+    </div>
+    <div class="form-group">
+      <label for="date">Date:</label>
+      <input type="date" class="form-control" id="date" name="date" value="<%= workout.date.toISOString().
+slice(0, 10) %>" required>
+
+    </div>
+    <button type="submit" class="btn btn-primary">Update Workout</button>
+    <a href="/workouts" class="btn btn-secondary">Cancel</a>
+
+
+
+
+<%- include('../partials/footer.ejs') %>

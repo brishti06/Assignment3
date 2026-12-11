@@ -4,11 +4,9 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
-app.use(express.urlencoded({ extended: false }));
-
 let workoutRouter = require('../routes/workout');
+let indexRouter = require('../routes/index');
 
-var indexRouter = require('../routes/index');
 var usersRouter = require('../routes/users');
 
 var app = express();

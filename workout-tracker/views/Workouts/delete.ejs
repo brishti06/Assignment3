@@ -1,0 +1,18 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+<main class="container">
+    <h1>Delete Workout</h1>
+    <p>Are you sure you want to delete the following workout?</p>
+
+  <h5><%= workout.exercise %></h5>
+  <p>Duration: <%= workout.duration %> minutes</p>
+    <p>Weights: <%= workout.weights %> kg</p>
+    
+    <form action="/workouts/delete/<%= workout._id %>" method="POST">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a href="/workouts" class="btn btn-secondary">Cancel</a>
+    </form>
+    </main>
+
+
+<%- include('../partials/footer.ejs') %>
