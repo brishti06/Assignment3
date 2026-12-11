@@ -1,8 +1,90 @@
+
+/* General Page Styling */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    background-color: #FFF0CF;
+    color: #212B3F;
 }
 
-a {
-  color: #00B7FF;
+
+h1 {
+    color: #263D69;
+    font-weight: 700;
+}
+
+/* Navbar */
+.sl-navbar {
+    background-color: #263D69;
+}
+
+.sl-navbar .navbar-brand {
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sl-navbar .nav-link {
+    color: #FFFFFF;
+}
+
+.sl-navbar .nav-link.active {
+    color: #FADA93;
+}
+
+/* Footer */
+.sl-footer {
+    background-color: #263D69;
+    color: #FFFFFF;
+}
+
+.sl-footer a {
+    color: #FADA93;
+    text-decoration: none;
+}
+
+/* Workouts table */
+.sl-table thead th {
+    background-color: #263D69;
+    color: #FFFFFF;
+}
+
+.sl-table td {
+    vertical-align: middle;
+}
+
+/*  Main buttons  */
+.sl-btn {
+    background-color: #1C4694;
+    border-color: #1C4694;
+    color: #FFFFFF;
+}
+
+.sl-btn:hover,
+.btn.sl-btn:active {
+    background-color: #212B3F;
+    border-color: #212B3F;
+    color: #FFFFFF;
+}
+
+/* Forms */
+.form label {
+    font-weight: 600;
+}
+
+
+.form-control:focus {
+    border-color: #946E1C;
+    box-shadow: 0 0 0 3px #FADA93;
+}
+
+/* Responsive phones */
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Form buttons stretch */
+    .form .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
 }
